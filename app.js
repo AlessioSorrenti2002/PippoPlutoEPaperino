@@ -1,6 +1,6 @@
 'use strict';
 /* EasyBudget — il budget facile.
-   Replica statica (vanilla HTML/CSS/JS, niente build) della madre v52
+   Replica statica (vanilla HTML/CSS/JS, niente build) della madre madre 26 dicembre
    (decisioni 23 dicembre): tre numeri veri, domanda a ogni ciclo,
    bonus fuori dal calcolo mensile, imprevisto che riduce prima il
    metti da parte, gratuito senza login, dati solo locali, backup
@@ -21,11 +21,11 @@ const STRINGS = {
     settimana: 'settimana', mettiDaParte: 'Metti da parte',
     giaCoperte: 'già coperte', pianoRegge: 'Il piano regge fino al prossimo stipendio',
     giornoDiPaga: 'Giorno di paga il', prossimoStipendio: 'prossimo stipendio il',
-    quantoArrivato: 'Quanto è arrivato stavolta?',
+    quantoArrivato: 'Quanto hai ricevuto questo mese?',
     usaQuestoStipendio: 'Usa questo stipendio', eUguale: 'È uguale',
     bonusLabel: 'Bonus o tredicesima (€, facoltativo)',
     bonusObiettivo: 'Metti il bonus nell\'obiettivo principale',
-    fineCiclo: 'Fine ciclo', serieGentile: 'serie gentile',
+    fineCiclo: 'Fine mese', serieGentile: 'serie gentile',
     importaDati: 'Importa un backup (JSON)',
     bonificoFatto: 'Bonifico fatto', meseDiFila: 'mese di fila', mesiDiFila: 'mesi di fila',
     questoMeseMeno: 'Questo mese meno', saltaQuestoMese: 'Salta questo mese',
@@ -43,38 +43,16 @@ const STRINGS = {
     principale: 'Principale · riceve il bonifico',
     rendiPrincipale: 'Rendi principale',
     completato: 'Completato 🎉',
-  },
-  de: {
-    stipendio: 'Gehalt', obiettivi: 'Ziele', impostazioni: 'Einstellungen',
-    heroKicker: 'Leg zurück, bevor du ausgibst',
-    risparmio: 'Sparen', emergenza: 'Notgroschen', contoEmergenza: 'Notfallkonto',
-    svaghi: 'Freizeit', beniPrimari: 'Grundbedarf', spesePrimarie: 'Fixkosten',
-    delloStipendio: 'vom Gehalt',
-    settimana: 'Woche', mettiDaParte: 'Zurücklegen',
-    giaCoperte: 'schon gedeckt', pianoRegge: 'Der Plan hält bis zum nächsten Gehalt',
-    giornoDiPaga: 'Zahltag am', prossimoStipendio: 'nächstes Gehalt am',
-    quantoArrivato: 'Wie viel ist diesmal angekommen?',
-    usaQuestoStipendio: 'Dieses Gehalt verwenden', eUguale: 'Gleich wie sonst',
-    bonusLabel: 'Bonus oder 13. Gehalt (€, optional)',
-    bonusObiettivo: 'Bonus ins Hauptziel legen',
-    fineCiclo: 'Zyklusende', serieGentile: 'sanfte Serie',
-    importaDati: 'Backup importieren (JSON)',
-    bonificoFatto: 'Überweisung erledigt', meseDiFila: 'Monat in Folge', mesiDiFila: 'Monate in Folge',
-    questoMeseMeno: 'Diesen Monat weniger', saltaQuestoMese: 'Diesen Monat überspringen',
-    tuttiObiettivi: 'Alle Ziele →',
-    nellaVita: "Im Leben passiert's", imprevisto: 'Unerwartete Ausgabe',
-    loStipendio: 'Das Gehalt',
-    quattroSezioni: 'Die vier Bereiche',
-    perCosa: 'Wofür legst du zurück',
-    nuovoObiettivo: 'Neues Ziel', aggiungiObiettivo: '+ Ziel hinzufügen',
-    chiSei: 'Wer bist du', lingua: 'Sprache',
-    primoAccessoDati: 'Erster Zugang und Daten',
-    rifaiPrimo: 'Ersten Zugang wiederholen',
-    cancellaTutto: 'Alles löschen und neu starten',
-    esportaDati: 'Deine Daten exportieren (JSON)',
-    principale: 'Hauptziel · erhält die Überweisung',
-    rendiPrincipale: 'Zum Hauptziel machen',
-    completato: 'Erreicht 🎉',
+    perfetto: 'Perfetto 🎉', pianoPronto: 'Il tuo piano è pronto.',
+    pianoProntoMese: 'Mese scorso salvato nello storico: il piano è ricalcolato su questo mese.',
+    vaiDashboard: 'Vai alla Dashboard',
+    meseScorso: 'Il mese scorso', nuovoCiclo: 'Inizia il nuovo ciclo',
+    nonAncoraArrivato: 'Non è ancora arrivato',
+    bonusFuori: 'Bonus fuori calcolo', mettiBonusSu: "Se c'è un bonus, mettilo su",
+    storicoMesi: 'Storico dei mesi', totaleMesso: 'Totale messo da parte',
+    meseSaltato: 'Mese saltato', nonRegistrato: 'Bonifico non registrato',
+    mostraTutti: 'Mostra tutti i mesi', mostraMeno: 'Mostra meno', esito: 'Esito',
+    oggiGiornoDiPaga: 'Oggi è il giorno di paga',
   },
   en: {
     stipendio: 'Salary', obiettivi: 'Goals', impostazioni: 'Settings',
@@ -85,11 +63,11 @@ const STRINGS = {
     settimana: 'week', mettiDaParte: 'Set aside',
     giaCoperte: 'already covered', pianoRegge: 'The plan holds until your next salary',
     giornoDiPaga: 'Payday on', prossimoStipendio: 'next salary on',
-    quantoArrivato: 'How much arrived this time?',
+    quantoArrivato: 'How much did you receive this month?',
     usaQuestoStipendio: 'Use this salary', eUguale: 'Same as usual',
     bonusLabel: 'Bonus or extra month (€, optional)',
     bonusObiettivo: 'Put the bonus into the main goal',
-    fineCiclo: 'Cycle end', serieGentile: 'gentle streak',
+    fineCiclo: 'Month end', serieGentile: 'gentle streak',
     importaDati: 'Import a backup (JSON)',
     bonificoFatto: 'Transfer done', meseDiFila: 'month in a row', mesiDiFila: 'months in a row',
     questoMeseMeno: 'Less this month', saltaQuestoMese: 'Skip this month',
@@ -107,9 +85,149 @@ const STRINGS = {
     principale: 'Main goal · receives the transfer',
     rendiPrincipale: 'Make it the main goal',
     completato: 'Completed 🎉',
+    perfetto: 'Perfect 🎉', pianoPronto: 'Your plan is ready.',
+    pianoProntoMese: 'Last month is saved in your history: the plan is recalculated for this month.',
+    vaiDashboard: 'Go to Dashboard',
+    meseScorso: 'Last month', nuovoCiclo: 'Start the new cycle',
+    nonAncoraArrivato: 'It has not arrived yet',
+    bonusFuori: 'Bonus outside the calculation', mettiBonusSu: 'If there is a bonus, put it towards',
+    storicoMesi: 'Monthly history', totaleMesso: 'Total set aside',
+    meseSaltato: 'Skipped month', nonRegistrato: 'Transfer not recorded',
+    mostraTutti: 'Show all months', mostraMeno: 'Show fewer', esito: 'Outcome',
+    oggiGiornoDiPaga: 'Today is payday',
   },
 };
-const LOCALES = { it: 'it-IT', de: 'de-DE', en: 'en-GB' };
+const LOCALES = { it: 'it-IT', en: 'en-GB' };
+
+const APP_VERSION = '0.9.0 · prototipo';
+// Solo euro: EasyBudget è pensato per l'Italia, nessuna scelta di valuta.
+const CURRENCY_SYMBOL = '€';
+// Impostazioni complete: pratico, tecnico/dati e legale, italiano e inglese.
+const SETTINGS_STRINGS = {
+  it: {
+    practical: "Pratico",
+    profilePlan: "Profilo e piano",
+    lastSalary: "Ultimo stipendio ricevuto",
+    lastSalaryHelp: "Da questa data parte il ciclo mensile e si calcola il prossimo giorno di paga.",
+    editExpenses: "Modifica spese primarie e percentuali",
+    editGoal: "Modifica obiettivo",
+    appearanceLanguage: "Aspetto e lingua",
+    theme: "Tema",
+    light: "Chiaro",
+    dark: "Scuro",
+    system: "Sistema",
+    numberFormat: "Formato numeri",
+    auto: "Auto",
+    reminders: "Promemoria",
+    paydayReminder: "Promemoria il giorno di paga",
+    paydayReminderHelp: "Solo quel giorno, quando apri EasyBudget. Niente messaggi negli altri giorni.",
+    notificationGranted: "Notifiche del browser attive per il giorno di paga.",
+    notificationDenied: "Notifiche del browser bloccate: resta il promemoria dentro l'app.",
+    notificationDefault: "Attivando il promemoria, il browser può chiedere il permesso per le notifiche.",
+    notificationUnavailable: "Notifiche del browser non disponibili qui: resta il promemoria dentro l'app.",
+    technical: "Tecnico e dati",
+    accountNone: "Account: nessuno. Non c'è un account da eliminare; puoi cancellare tutti i dati locali qui sotto.",
+    importBackup: "Importa backup (JSON)",
+    supportVersion: "Supporto e versione",
+    version: "Versione",
+    reportProblem: "Segnala un problema",
+    reportHelp: "Prepara un testo da inviare a chi ti ha dato EasyBudget. Nessun dato viene inviato automaticamente e i tuoi importi non vengono inclusi.",
+    reportCategory: "Tipo di segnalazione",
+    categoryBug: "Problema tecnico",
+    categoryIdea: "Idea o miglioramento",
+    categoryOther: "Altro",
+    reportDescription: "Descrivi cosa è successo",
+    reportPlaceholder: "Es. Ho toccato Bonifico fatto e il numero non è cambiato…",
+    downloadReport: "Scarica segnalazione",
+    copyReport: "Copia testo",
+    reportReady: "Segnalazione scaricata: puoi inviarla a chi ti ha dato EasyBudget.",
+    reportCopied: "Testo copiato: incollalo dove vuoi inviarlo.",
+    reportError: "Scrivi prima una breve descrizione del problema.",
+    legal: "Legale",
+    legalIntro: "Le informazioni essenziali su dati, uso dell'app e limiti del servizio.",
+    privacy: "Privacy",
+    terms: "Termini di utilizzo",
+    cookies: "Cookie e memoria locale",
+    dataDeletion: "Dati, export e cancellazione",
+    financialDisclaimer: "Avviso finanziario",
+    ownerContact: "Titolare e contatti",
+    legalUpdated: "Testi aggiornati il 26 dicembre 2026 per questa versione senza login.",
+    privacyBody:
+      "EasyBudget non richiede account né login. Stipendio, spese, obiettivi, storico e preferenze sono salvati nella memoria locale del browser su questo dispositivo e i nuovi dati non vengono salvati sul server. Se esiste una vecchia copia di migrazione sul servizio che ospita l'app, viene letta una volta all'apertura e poi svuotata appena i dati sono sul dispositivo.\n\nEasyBudget non aggiunge pubblicità, profilazione o strumenti di analytics. Per funzionare, la pagina può comunque contattare il servizio che la ospita e Google Fonts per i caratteri: quei fornitori possono trattare dati tecnici come indirizzo IP e tipo di browser secondo le loro informative.\n\nLa segnalazione di un problema viene preparata sul dispositivo e non viene inviata automaticamente: decidi tu se condividerla e con chi.",
+    termsBody:
+      "EasyBudget è uno strumento gratuito di organizzazione personale del budget, attualmente in versione prototipo. Non è collegato alla tua banca e non esegue bonifici o pagamenti: il trasferimento lo fai tu, se vuoi, dalla tua banca.\n\nSei responsabile dei numeri inseriti e delle decisioni prese. Controlla sempre importi e scadenze prima di agire e conserva un backup: cancellando i dati del browser senza backup, il piano locale può andare perso. Il servizio può cambiare o non essere disponibile.",
+    cookiesBody:
+      "EasyBudget non aggiunge cookie pubblicitari o di profilazione. Usa la memoria locale del browser per conservare piano, tema e promemoria: è necessaria perché l'app ricordi i tuoi dati senza login.\n\nPuoi cancellare questi dati dalle Impostazioni o dalle impostazioni del browser. Senza backup JSON, la cancellazione non è reversibile.",
+    dataBody:
+      "Puoi correggere i dati nelle sezioni dell'app, esportarli in un file JSON, importare un backup e cancellare tutto dalle Impostazioni.\n\nLa cancellazione riguarda i dati locali; l'eventuale vecchia copia di migrazione sul server viene svuotata all'apertura, come spiegato in Privacy. Non esiste un account EasyBudget da eliminare. Se in futuro verrà introdotto un account, in questa sezione dovrà esserci anche la cancellazione dell'account dall'app.",
+    disclaimerBody:
+      "EasyBudget aiuta a organizzare uno stipendio, ma non fornisce consulenza finanziaria, fiscale, legale o di investimento e non garantisce risparmi o rendimenti.\n\nRisparmio e investimenti comportano scelte e rischi personali: per decisioni importanti valuta un professionista qualificato.",
+    ownerBody:
+      "Per questa versione di prova, privacy e supporto passano dal canale da cui hai ricevuto EasyBudget. La segnalazione preparata qui resta sul dispositivo finché non la condividi tu.\n\nPrima di una pubblicazione pubblica o a pagamento vanno indicati in modo definitivo titolare, contatto privacy e indirizzo pubblico dell'informativa.",
+  },
+  en: {
+    practical: "Practical",
+    profilePlan: "Profile and plan",
+    lastSalary: "Last salary received",
+    lastSalaryHelp: "The monthly cycle starts from this date, and the next payday is calculated from it.",
+    editExpenses: "Edit essential expenses and percentages",
+    editGoal: "Edit goal",
+    appearanceLanguage: "Appearance and language",
+    theme: "Theme",
+    light: "Light",
+    dark: "Dark",
+    system: "System",
+    numberFormat: "Number format",
+    auto: "Auto",
+    reminders: "Reminders",
+    paydayReminder: "Payday reminder",
+    paydayReminderHelp: "Only on that day, when you open EasyBudget. No messages on other days.",
+    notificationGranted: "Browser notifications are active for payday.",
+    notificationDenied: "Browser notifications are blocked: the in-app reminder still works.",
+    notificationDefault: "When you turn this on, the browser may ask for notification permission.",
+    notificationUnavailable: "Browser notifications are unavailable here: the in-app reminder still works.",
+    technical: "Technical and data",
+    accountNone: "Account: none. There is no account to delete; you can delete all local data below.",
+    importBackup: "Import backup (JSON)",
+    supportVersion: "Support and version",
+    version: "Version",
+    reportProblem: "Report a problem",
+    reportHelp: "Prepare a message for whoever gave you EasyBudget. Nothing is sent automatically, and your amounts are not included.",
+    reportCategory: "Report type",
+    categoryBug: "Technical problem",
+    categoryIdea: "Idea or improvement",
+    categoryOther: "Other",
+    reportDescription: "Describe what happened",
+    reportPlaceholder: "E.g. I tapped Transfer done and the number did not change…",
+    downloadReport: "Download report",
+    copyReport: "Copy text",
+    reportReady: "Report downloaded: you can send it to whoever gave you EasyBudget.",
+    reportCopied: "Text copied: paste it wherever you want to send it.",
+    reportError: "Write a short description of the problem first.",
+    legal: "Legal",
+    legalIntro: "The essentials about data, using the app, and the limits of the service.",
+    privacy: "Privacy",
+    terms: "Terms of use",
+    cookies: "Cookies and local storage",
+    dataDeletion: "Data, export and deletion",
+    financialDisclaimer: "Financial notice",
+    ownerContact: "Owner and contacts",
+    legalUpdated: "Texts updated on 26 December 2026 for this no-login version.",
+    privacyBody:
+      "EasyBudget does not require an account or login. Salary, expenses, goals, history and preferences are stored in this device's local browser storage, and new data is not saved on the server. If an old migration copy exists with the hosting service, it is read once when the app opens and cleared as soon as the data is on the device.\n\nEasyBudget does not add advertising, profiling or analytics tools. To work, the page may still contact its hosting service and Google Fonts for typefaces: those providers may process technical data such as IP address and browser type under their own notices.\n\nA problem report is prepared on the device and is not sent automatically: you decide whether to share it, and with whom.",
+    termsBody:
+      "EasyBudget is a free personal budgeting tool and is currently a prototype. It is not connected to your bank and does not make transfers or payments: if you want to move money, you do it yourself through your bank.\n\nYou are responsible for the numbers you enter and the decisions you make. Always check amounts and dates before acting, and keep a backup: deleting browser data without one can erase the local plan. The service may change or be unavailable.",
+    cookiesBody:
+      "EasyBudget does not add advertising or profiling cookies. It uses local browser storage for your plan, theme and reminder: this is necessary for the app to remember your data without a login.\n\nYou can delete this data in Settings or in your browser settings. Without a JSON backup, deletion cannot be undone.",
+    dataBody:
+      "You can correct data in the app sections, export it as a JSON file, import a backup, and delete everything in Settings.\n\nDeletion covers the local data; any old migration copy on the server is cleared when the app opens, as explained under Privacy. There is no EasyBudget account to delete. If an account is introduced later, account deletion inside the app will also need to be available here.",
+    disclaimerBody:
+      "EasyBudget helps you organise a salary, but it does not provide financial, tax, legal or investment advice and does not guarantee savings or returns.\n\nSaving and investing involve personal choices and risks: consider a qualified professional for important decisions.",
+    ownerBody:
+      "For this test version, privacy and support go through the channel where you received EasyBudget. A report prepared here stays on the device until you share it.\n\nBefore any public or paid release, the owner, privacy contact and public privacy-policy address must be stated definitively.",
+  },
+};
+function ss() { return SETTINGS_STRINGS[state.lang] || SETTINGS_STRINGS.it; }
 
 /* ------------------------------------------------------------------ */
 /* Stato                                                               */
@@ -134,6 +252,9 @@ const DEFAULT_STATE = {
   goals: [],
   primaryGoalId: null,
   lang: 'it',
+  currency: 'EUR',
+  numberFormat: 'auto',
+  paydayReminder: true,
   cycleAdjust: null,
   accounts: { fun: 'Conto svaghi', pac: 'PAC', emergency: 'Fondo emergenza' },
   transfersDone: { fun: false, pac: false, emergency: false },
@@ -177,7 +298,10 @@ function sanitizeState(s) {
   s.onboarded = s.onboarded === true;
   s.profile = ['single', 'coppia', 'famiglia'].includes(s.profile) ? s.profile : null;
   s.flowVersion = clamp(Math.round(finiteNum(s.flowVersion, 0)), 0, 4);
-  s.lang = ['it', 'de', 'en'].includes(s.lang) ? s.lang : 'it';
+  s.lang = ['it', 'en'].includes(s.lang) ? s.lang : 'it'; // tedesco tolto: torna italiano
+  s.currency = 'EUR'; // solo euro, vecchie valute tornano a EUR
+  s.numberFormat = ['it', 'en'].includes(s.numberFormat) ? s.numberFormat : 'auto';
+  s.paydayReminder = s.paydayReminder !== false;
   // Percentuali: intere, 0-100, somma sempre 100.
   const rawPct = (s.pct && typeof s.pct === 'object') ? s.pct : {};
   let pct = {
@@ -309,10 +433,8 @@ function loadState() {
 let state = loadState();
 let saveTimer = null;
 function save() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try { localStorage.setItem('easybudget-state', JSON.stringify(state)); } catch (e) { /* pieno/bloccato: si continua in memoria */ }
-  }, 600);
+  // Salvataggio immediato sul dispositivo: chiudere subito l'app non perde niente.
+  saveNow();
 }
 function saveNow() {
   clearTimeout(saveTimer);
@@ -320,16 +442,49 @@ function saveNow() {
 }
 window.addEventListener('beforeunload', saveNow);
 
+let themePreference = 'system';
+try {
+  const savedTheme = localStorage.getItem('tema');
+  if (savedTheme === 'dark' || savedTheme === 'light' || savedTheme === 'system') themePreference = savedTheme;
+} catch (e) { /* tema di sistema */ }
+function systemDark() {
+  return typeof window !== 'undefined' && window.matchMedia
+    && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function applyTheme() {
+  const dark = themePreference === 'dark' || (themePreference === 'system' && systemDark());
+  if (dark) document.documentElement.dataset.theme = 'dark';
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('tema', themePreference); } catch (e) { /* idem */ }
+}
+function setThemePreference(next) {
+  if (!['light', 'dark', 'system'].includes(next)) return;
+  themePreference = next;
+  applyTheme();
+  render();
+}
 function isDark() {
   return document.documentElement.dataset.theme === 'dark';
 }
 function toggleTheme() {
-  const next = isDark() ? 'light' : 'dark';
-  if (next === 'dark') document.documentElement.dataset.theme = 'dark';
-  else delete document.documentElement.dataset.theme;
-  try { localStorage.setItem('tema', next); } catch (e) { /* idem */ }
-  render();
+  setThemePreference(isDark() ? 'light' : 'dark');
 }
+// Telefono: niente focus automatico, altrimenti tastiera e calendario
+// si aprono da soli. Con mouse/trackpad resta comodo.
+function hasFinePointer() {
+  return typeof window !== 'undefined' && window.matchMedia
+    && window.matchMedia('(pointer: fine)').matches;
+}
+function reducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+if (typeof window !== 'undefined' && window.matchMedia) {
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const onScheme = () => { if (themePreference === 'system') { applyTheme(); render(); } };
+  if (mq.addEventListener) mq.addEventListener('change', onScheme);
+}
+applyTheme();
 
 /* ------------------------------------------------------------------ */
 /* Utilità                                                             */
@@ -344,7 +499,8 @@ function t() { return STRINGS[state.lang] || STRINGS.it; }
 function locale() { return LOCALES[state.lang] || 'it-IT'; }
 
 function eur(n) {
-  return new Intl.NumberFormat(locale(), {
+  const numLocale = state.numberFormat === 'en' ? 'en-US' : state.numberFormat === 'it' ? 'it-IT' : locale();
+  return new Intl.NumberFormat(numLocale, {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always',
   }).format(Math.round(Number.isFinite(Number(n)) ? Number(n) : 0));
 }
@@ -516,6 +672,10 @@ function doBonifico(custom) {
   const c = calc(state);
   const entry = currentEntry(state, c.period);
   if (entry && entry.bonifico) return; // doppio tocco: accredita una volta sola
+  if (needsSalaryCheck(state, c)) {
+    state.cycles = archivedCycles(state, c);
+    state.salaryConfirmedPeriod = c.period.key;
+  }
   const amount = Math.round(clamp(custom != null ? custom : c.savedEff, 0, c.savedEff));
   if (!(amount > 0)) return;
   upsertCycle(state, c.period, c, { bonifico: true, skipped: false, saved: amount });
@@ -560,9 +720,9 @@ function streakOf(s, period) {
   return streak;
 }
 function historyOf(s) {
-  return (s.cycles || []).slice()
-    .sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0))
-    .slice(0, 6);
+  const per = periodOf(s);
+  return (s.cycles || []).filter((x) => x.key < per.key || x.bonifico || x.skipped)
+    .slice().sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
 }
 function sortedGoals(s) {
   // Scadenza crescente, senza data in fondo, pari data: ordine originale.
@@ -598,28 +758,70 @@ function needsSalaryCheck(s, c) {
   const entry = currentEntry(s, c.period);
   return !(entry && (entry.bonifico || entry.skipped));
 }
-/* Conferma lo stipendio del ciclo. Bonus/tredicesima restano fuori dal
-   calcolo mensile: non cambiano percentuali né numeri del mese; se
-   richiesto vanno dritti nell'obiettivo principale. */
+/* Prima di sovrascrivere lo stipendio, i mesi chiusi vengono archiviati
+   nello storico sul dispositivo: quelli registrati restano, quelli mai
+   confermati entrano con esito "bonifico non registrato". */
+function archivedCycles(s, c) {
+  const per = c.period;
+  const known = [s.salaryConfirmedPeriod].concat((s.cycles || []).map((x) => x.key))
+    .filter((k) => k && k < per.key).sort();
+  const prevStart = addMonthsClamp(per.start, -1, per.anchorDay);
+  let cursor = known.length ? parseISODate(known[known.length - 1]) : prevStart;
+  if (Number.isNaN(cursor.getTime())) cursor = prevStart;
+  const byKey = {};
+  (s.cycles || []).forEach((x) => { byKey[x.key] = x; });
+  for (let i = 0; i < 24 && cursor < per.start; i += 1) {
+    const key = isoDate(cursor);
+    if (!byKey[key]) {
+      byKey[key] = {
+        key, salary: Math.round(s.salary), fixed: Math.round(c.beniPrimari),
+        saved: 0, fun: Math.round(c.amounts.fun),
+        bonifico: false, skipped: false, bonus: 0,
+      };
+    }
+    cursor = addMonthsClamp(cursor, 1, per.anchorDay);
+  }
+  return Object.keys(byKey).sort().map((k) => byKey[k]).slice(-60);
+}
+/* Conferma lo stipendio del ciclo: archivia il mese scorso, il nuovo
+   importo sovrascrive il vecchio e il piano si ricalcola. Bonus fuori
+   dal calcolo mensile; se richiesto va nell'obiettivo principale.
+   L'imprevisto del ciclo non viene cancellato. */
 function confirmCycleSalary(amount, bonus, bonusToGoal) {
+  const before = calc(state);
+  const archived = archivedCycles(state, before);
+  const existing = currentEntry(state, before.period);
   const p = primaryGoal(state);
   state.salary = clamp(amount, 0, 1000000);
+  // Nei mesi corti (31 gen -> 28 feb) l'ancora resta il 31.
+  if (before.period.start.getDate() === before.period.anchorDay) {
+    state.salaryDate = before.period.key;
+    state.payday = before.period.anchorDay;
+  }
+  state.salaryConfirmedPeriod = before.period.key;
+  state.cycles = archived.filter((x) => x.key !== before.period.key);
   const c = calc(state);
-  state.salaryConfirmedPeriod = c.period.key;
   const b = clamp(Math.round(bonus || 0), 0, 1000000);
-  if (b > 0) {
-    const toGoal = !!(bonusToGoal && p);
-    upsertCycle(state, c.period, c, { bonus: b, bonusToGoal: toGoal });
-    if (toGoal) {
-      p.saved = (Number(p.saved) || 0) + b;
-      syncGoalMirror(state);
-    }
+  const toGoal = !!(b > 0 && bonusToGoal && p && p.name && p.target > 0);
+  upsertCycle(state, c.period, c, {
+    bonus: (existing ? Number(existing.bonus) || 0 : 0) + b,
+    bonusToGoal: toGoal || !!(existing && existing.bonusToGoal),
+    bonifico: !!(existing && existing.bonifico),
+    skipped: !!(existing && existing.skipped),
+    saved: existing ? Number(existing.saved) || 0 : 0,
+  });
+  if (toGoal) {
+    p.saved = (Number(p.saved) || 0) + b;
+    syncGoalMirror(state);
   }
   ui.cycleAmount = null; ui.cycleBonus = ''; ui.cycleError = '';
+  ui.salaryDismissed = null;
+  ui.welcomeMonthly = true;
+  ui.welcome = 'open';
   save(); render();
 }
 
-/* ------------------------------------------------------------------ */
+/* -+ */
 /* Stato interfaccia (non salvato)                                     */
 /* ------------------------------------------------------------------ */
 const ui = {
@@ -639,6 +841,9 @@ const ui = {
   focusFid: null,
   noFocusRestore: false,
   lastRenderKey: null, // vista/step dell'ultimo render: fade solo se cambia
+  splash: 'visible', welcome: 'hidden', welcomeMonthly: false,
+  salaryDismissed: null, showAllHistory: false,
+  supportCategory: 'problema', supportText: '', supportMsg: '', supportError: '',
 };
 
 const PROFILES = [
@@ -648,7 +853,7 @@ const PROFILES = [
 ];
 const GOAL_PRESETS = ['Vacanza', 'Fondo emergenza', 'Auto', 'Casa', 'Libertà'];
 const FIXED_PRESETS = ['Affitto', 'Mutuo', 'Bollette', 'Alimentari', 'Assicurazione auto', 'Finanziamento', 'Abbonamenti'];
-const MARKER = 'EasyBudget · versione VS Code 24 dicembre';
+const MARKER = 'EasyBudget · versione VS Code 26 dicembre';
 
 function fieldVal(fid, computed) {
   if (ui.rawFocus && ui.rawFocus.fid === fid) return ui.rawFocus.value;
@@ -680,13 +885,14 @@ function render() {
   const scrollY = window.scrollY || 0;
   document.documentElement.lang = state.lang || 'it';
   app.dataset.animate = animate ? '1' : '0';
-  app.innerHTML = state.flowVersion < 4 ? onboardingHtml() : mainHtml();
+  app.innerHTML = (state.flowVersion < 4 ? onboardingHtml() : mainHtml()) + overlaysHtml();
+  document.body.style.overflow = (ui.welcome !== 'hidden' || showSalaryPopup()) ? 'hidden' : '';
   bindSliders();
   if (animate && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
   if (!animate && typeof window.scrollTo === 'function') window.scrollTo(scrollX, scrollY);
   if (ui.autofocus) {
     ui.autofocus = false;
-    const el = app.querySelector('[data-autofocus]');
+    const el = hasFinePointer() ? app.querySelector('[data-autofocus]') : null;
     if (el) { el.focus(); try { el.select(); } catch (e) { /* date */ } }
     if (!animate && typeof window.scrollTo === 'function') window.scrollTo(scrollX, scrollY);
     return;
@@ -714,8 +920,123 @@ function themeButton() {
   return '<button type="button" class="theme-pill" data-action="theme" data-fid="theme">'
     + (isDark() ? '☀ Chiaro' : '☾ Scuro') + '</button>';
 }
+/* Logo con significato: cerchio in tre archi uguali e simmetrici con
+   estremi smussati (metti da parte smeraldo in basso, svaghi lime a
+   destra, primarie salvia a sinistra), € al centro, niente pallino. */
+function logoMarkHtml(cls, animated) {
+  const seg = (n) => (animated ? ' class="logo-seg logo-seg-' + n + '"' : '');
+  return '<svg viewBox="0 0 120 120" class="' + cls + '" aria-hidden="true">'
+    + '<g fill="none" stroke-width="17" stroke-linecap="round" transform="rotate(-80 60 60)">'
+    + '<circle cx="60" cy="60" r="44" pathLength="360" stroke="var(--c-invest)" stroke-dasharray="78 282" stroke-dashoffset="-131"' + seg(1) + '/>'
+    + '<circle cx="60" cy="60" r="44" pathLength="360" stroke="var(--c-fun)" stroke-dasharray="78 282" stroke-dashoffset="-11"' + seg(2) + '/>'
+    + '<circle cx="60" cy="60" r="44" pathLength="360" stroke="var(--c-prim)" stroke-dasharray="78 282" stroke-dashoffset="-251"' + seg(3) + '/>'
+    + '</g>'
+    + '<text x="60" y="61" text-anchor="middle" dominant-baseline="central" fill="var(--text)" '
+    + 'font-family="Sora, system-ui, sans-serif" font-size="40" font-weight="800"'
+    + (animated ? ' class="logo-euro"' : '') + '>' + CURRENCY_SYMBOL + '</text></svg>';
+}
 function logoHtml() {
-  return '<span class="logo">Easy<span class="accent">Budget</span></span>';
+  return '<span class="logo-wrap">' + logoMarkHtml('logo-mark', false)
+    + '<span class="logo">Easy<span class="accent">Budget</span></span></span>';
+}
+function splashHtml() {
+  if (ui.splash === 'hidden') return '';
+  return '<div class="launch-splash' + (ui.splash === 'leaving' ? ' is-leaving' : '')
+    + '" data-action="splash-skip" aria-hidden="true"><div class="launch-inner">'
+    + logoMarkHtml('launch-logo', true)
+    + '<p class="launch-word display">Easy<span class="accent">Budget</span></p>'
+    + '<p class="launch-tagline">Il budget facile</p></div></div>';
+}
+function closeWelcome() {
+  if (ui.welcome !== 'open') return;
+  ui.view = 'dashboard';
+  ui.welcome = 'closing';
+  render();
+  setTimeout(() => { ui.welcome = 'hidden'; render(); }, 200);
+}
+function welcomeHtml() {
+  if (ui.welcome === 'hidden') return '';
+  const s = t();
+  const closing = ui.welcome === 'closing' ? ' is-closing' : '';
+  return '<div class="popup-backdrop' + closing + '" data-action="welcome-close">'
+    + '<div class="popup-card welcome-card' + closing + '" role="dialog" aria-modal="true" '
+    + 'aria-labelledby="popup-perfetto-titolo" data-welcome-popup>'
+    + '<span class="welcome-check" aria-hidden="true">✓</span>'
+    + '<h2 id="popup-perfetto-titolo" class="display welcome-title">' + s.perfetto + '</h2>'
+    + '<p class="welcome-text">' + s.pianoPronto
+    + (ui.welcomeMonthly ? '<span class="welcome-sub">' + s.pianoProntoMese + '</span>' : '')
+    + '</p>'
+    + '<button type="button" class="btn-primary" data-action="welcome-close">'
+    + s.vaiDashboard + ' →</button></div></div>';
+}
+function showSalaryPopup() {
+  if (state.flowVersion < 4 || ui.welcome !== 'hidden' || ui.splash !== 'hidden') return false;
+  const c = calc(state);
+  return needsSalaryCheck(state, c) && ui.salaryDismissed !== c.period.key;
+}
+function salaryFormHtml(submitLabel) {
+  const s = t();
+  const p = primaryGoal(state);
+  const amountVal = ui.cycleAmount === null ? '' : ui.cycleAmount;
+  return '<form data-form="cycle-salary" class="mt12" novalidate>'
+    + '<div class="grid2">'
+    + '<label class="field-label">' + s.stipendio + ' (€)'
+    + '<input class="input2 mt4 num" data-fid="cycle-amount" data-bind="cycle-amount" '
+    + 'inputmode="decimal" pattern="[0-9.,]*" maxlength="12" placeholder="'
+    + Math.round(state.salary) + '" aria-label="' + esc(s.quantoArrivato) + '" value="'
+    + esc(fieldVal('cycle-amount', amountVal)) + '"></label>'
+    + '<label class="field-label">' + s.bonusFuori + ' (€)'
+    + '<input class="input2 mt4 num" data-fid="cycle-bonus" data-bind="cycle-bonus" '
+    + 'inputmode="decimal" pattern="[0-9.,]*" maxlength="12" placeholder="0" value="'
+    + esc(fieldVal('cycle-bonus', ui.cycleBonus)) + '"></label></div>'
+    + (p && p.name && p.target > 0
+      ? '<label class="mt12 flex items-center gap8 text14 semibold">'
+        + '<input type="checkbox" data-fid="cycle-bonus-goal" data-bind="cycle-bonus-goal"'
+        + (ui.cycleBonusGoal ? ' checked' : '') + '> ' + s.mettiBonusSu
+        + ' «' + esc(p.name) + '»</label>' : '')
+    + (ui.cycleError ? '<p class="error" role="alert">' + esc(ui.cycleError) + '</p>' : '')
+    + '<button type="submit" class="btn-primary">' + submitLabel + '</button></form>';
+}
+function salaryPopupHtml() {
+  if (!showSalaryPopup()) return '';
+  const s = t();
+  const c = calc(state);
+  const per = c.period;
+  const prevStart = addMonthsClamp(per.start, -1, per.anchorDay);
+  const prev = (state.cycles || []).find((x) => x.key === isoDate(prevStart)) || null;
+  const cell = (label, val, style) => '<div class="minw0"><dt>' + label + '</dt>'
+    + '<dd class="display num"' + (style ? ' style="' + style + '"' : '') + '>' + eur(val) + '</dd></div>';
+  const esito = prev && prev.bonifico ? s.bonificoFatto + ' ✓'
+    : prev && prev.skipped ? s.meseSaltato : s.nonRegistrato;
+  return '<div class="popup-backdrop popup-bottom">'
+    + '<div class="popup-card salary-card" role="dialog" aria-modal="true" '
+    + 'aria-labelledby="popup-stipendio-titolo" data-salary-popup>'
+    + '<div class="flex items-start justify-between gap12">'
+    + '<h2 id="popup-stipendio-titolo" class="display salary-title">' + s.quantoArrivato + '</h2>'
+    + '<button type="button" class="popup-x" data-action="salary-dismiss" aria-label="'
+    + esc(s.nonAncoraArrivato) + '">✕</button></div>'
+    + '<p class="mt8 dim">' + (state.lang === 'en'
+      ? "A new cycle starts today. The new amount replaces last month's salary and the plan recalculates; last month stays in your history on this device."
+      : 'Oggi parte il nuovo ciclo. Il nuovo importo sovrascrive lo stipendio del mese scorso e il piano si ricalcola; il mese scorso resta nello storico su questo dispositivo.')
+    + '</p>'
+    + '<div class="mt16 radius24 surface2 px16 py12">'
+    + '<p class="kicker dim">' + s.meseScorso + ' · <span class="capitalize">'
+    + fmtMonth(prevStart) + '</span></p>'
+    + '<dl class="history-grid num mt8">'
+    + cell(s.stipendio, prev ? prev.salary : state.salary)
+    + cell(s.spesePrimarie, prev ? prev.fixed : c.beniPrimari)
+    + cell(s.mettiDaParte, prev ? prev.saved : 0, 'color:var(--accent)')
+    + cell(s.svaghi, prev ? prev.fun : c.amounts.fun)
+    + '</dl>'
+    + '<p class="mt8 text14 semibold dim">' + esito
+    + (prev && prev.bonus > 0 ? ' · bonus ' + eur(prev.bonus) : '') + '</p></div>'
+    + salaryFormHtml(s.nuovoCiclo)
+    + '<button type="button" class="btn-back" data-action="salary-dismiss">'
+    + s.nonAncoraArrivato + '</button>'
+    + '</div></div>';
+}
+function overlaysHtml() {
+  return splashHtml() + salaryPopupHtml() + welcomeHtml();
 }
 
 function mainHtml() {
@@ -983,7 +1304,7 @@ function onboardingHtml() {
 
   const primaryLabel = ob.step === 5 ? 'Inizia il ciclo →' : 'Continua →';
   return '<header class="ob-header">'
-    + '<span><span class="ob-logo">Easy<span class="accent">Budget</span></span>'
+    + '<span class="logo-wrap">' + logoMarkHtml('logo-mark-sm', false) + '<span class="ob-logo">Easy<span class="accent">Budget</span></span>'
     + ' <span class="dim text14 bold">· ' + STEP_LABELS[ob.step] + '</span></span>'
     + themeButton() + '</header>'
     + '<div class="progress" aria-hidden="true">'
@@ -1030,37 +1351,15 @@ function dashboardHtml() {
   /* Ogni ciclo: quanto è arrivato stavolta? Il piano ricalcola sul mese
      vero; bonus e tredicesima restano fuori dal calcolo mensile. */
   let cycleCard = '';
-  if (needsSalaryCheck(state, c)) {
+  if (needsSalaryCheck(state, c) && ui.salaryDismissed === per.key) {
     const amountVal = ui.cycleAmount === null ? String(state.salary || '') : ui.cycleAmount;
     cycleCard = '<section class="card mt12 p20">'
       + '<h2 class="section-title">' + s.quantoArrivato + '</h2>'
-      + '<p class="mt4 text14 dim">Ogni ciclo ricalcoliamo sul mese vero. '
-      + 'Bonus e tredicesima restano fuori dal calcolo mensile.</p>'
-      + '<form data-form="cycle-salary" class="mt12" novalidate>'
-      + '<div class="grid2">'
-      + '<label class="field-label">Stipendio arrivato (€)'
-      + '<input class="input2 mt4 num text-center" data-fid="cycle-amount" data-bind="cycle-amount" '
-      + 'inputmode="decimal" pattern="[0-9.,]*" maxlength="12" placeholder="2.000" value="'
-      + esc(fieldVal('cycle-amount', amountVal)) + '"></label>'
-      + '<label class="field-label">' + s.bonusLabel
-      + '<input class="input2 mt4 num text-center" data-fid="cycle-bonus" data-bind="cycle-bonus" '
-      + 'inputmode="decimal" pattern="[0-9.,]*" maxlength="12" placeholder="0" value="'
-      + esc(fieldVal('cycle-bonus', ui.cycleBonus)) + '"></label>'
-      + '</div>'
-      + (p
-        ? '<label class="mt12 flex items-center gap8 text14 semibold">'
-          + '<input type="checkbox" data-fid="cycle-bonus-goal" data-bind="cycle-bonus-goal"'
-          + (ui.cycleBonusGoal ? ' checked' : '') + '> ' + s.bonusObiettivo
-          + ' («' + esc(p.name || 'Obiettivo senza nome') + '»)</label>'
-        : '<p class="mt12 text14 dim">Il bonus non entra nei numeri del mese: '
-          + 'con un obiettivo puoi destinarlo lì.</p>')
-      + (ui.cycleError
-        ? '<p class="error" role="alert">' + esc(ui.cycleError) + '</p>' : '')
-      + '<div class="cycle-actions mt12">'
-      + '<button type="submit" class="pill btn-accent px16 py12">' + s.usaQuestoStipendio + '</button>'
-      + '<button type="button" class="pill surface2 px16 py12" data-action="cycle-same">'
-      + s.eUguale + ' · <span class="num">' + eur(state.salary) + '</span></button>'
-      + '</div></form></section>';
+      + '<p class="mt4 text14 dim">' + (per.daysLeft === per.daysTotal ? s.oggiGiornoDiPaga + '. ' : '')
+      + (state.lang === 'en'
+        ? 'Last month is saved in your history and the plan recalculates on this real month. Bonuses stay outside the monthly calculation.'
+        : 'Il mese scorso viene salvato nello storico e il piano si ricalcola su questo mese vero. Bonus, tredicesima e quattordicesima restano fuori dal calcolo mensile.')
+      + '</p>' + salaryFormHtml(s.nuovoCiclo) + '</section>';
   }
 
   /* Hero: tre numeri veri, colonne simmetriche. Niente totale che mescola
@@ -1215,15 +1514,75 @@ function dashboardHtml() {
   }
   vita += '</section>';
 
-  /* Fine ciclo: una riga sola */
-  const cycleState = entry && entry.bonifico ? s.bonificoFatto + ' ✓'
-    : entry && entry.skipped ? 'mese saltato, si riparte' : 'bonifico da fare';
-  const fineCiclo = '<p class="fine-ciclo mt12 num"><strong>' + s.fineCiclo + ' ' + fmtDay(per.end)
-    + '</strong> · ' + s.prossimoStipendio + ' ' + fmtDay(per.next)
-    + ' · ' + s.serieGentile + ' ' + (streak > 0 ? streakLabel : 'si parte dal prossimo bonifico')
-    + ' · ' + cycleState + '</p>';
+  /* Fine mese: riepilogo del ciclo e storico dei mesi sul dispositivo */
+  const history = historyOf(state);
+  const histTotal = history.reduce((a, x) => a + (Number(x.saved) || 0), 0);
+  const histBonifici = history.filter((x) => x.bonifico).length;
+  const visibleHist = ui.showAllHistory ? history : history.slice(0, 6);
+  const histCell = (label, val, style) => '<div class="minw0"><dt>' + label + '</dt>'
+    + '<dd class="display num"' + (style ? ' style="' + style + '"' : '') + '>' + eur(val) + '</dd></div>';
+  let historyHtml;
+  if (history.length) {
+    historyHtml = '<div class="mt16 border-t pt12">'
+      + '<div class="flex flex-wrap items-baseline justify-between gap8">'
+      + '<p class="kicker dim">' + s.storicoMesi + '</p>'
+      + '<p class="text14 semibold dim num">' + s.totaleMesso
+      + ' <strong class="accent">' + eur(histTotal) + '</strong> · ' + histBonifici
+      + ' ' + s.bonificoFatto.toLowerCase() + ' ✓</p></div>'
+      + '<div class="history-list">'
+      + visibleHist.map((x) => {
+          const esito = x.bonifico ? s.bonificoFatto + ' ✓'
+            : x.skipped ? s.meseSaltato : s.nonRegistrato;
+          return '<details class="history-item"><summary>'
+            + '<span class="num semibold capitalize">' + fmtMonth(parseISODate(x.key)) + '</span>'
+            + '<span class="num dim"><strong>' + eur(x.saved) + '</strong> '
+            + (x.bonifico ? '<span class="accent">✓</span>'
+              : x.skipped ? esc(s.meseSaltato.toLowerCase()) : '—')
+            + ' <span class="history-chevron" aria-hidden="true">▾</span></span></summary>'
+            + '<dl class="history-grid num">'
+            + histCell(s.stipendio, x.salary)
+            + histCell(s.spesePrimarie, x.fixed)
+            + histCell(s.mettiDaParte, x.saved, 'color:var(--accent)')
+            + histCell(s.svaghi, x.fun)
+            + (x.bonus > 0 ? histCell(s.bonusFuori, x.bonus) : '')
+            + '<div class="minw0"><dt>' + s.esito + '</dt><dd class="semibold">' + esito + '</dd></div>'
+            + '</dl></details>';
+        }).join('')
+      + '</div>'
+      + (history.length > 6
+        ? '<button type="button" class="mt8 wfull pill surface2 px16 py12 text14 bold" data-action="history-toggle">'
+          + (ui.showAllHistory ? s.mostraMeno : s.mostraTutti + ' (' + history.length + ')')
+          + '</button>' : '')
+      + '</div>';
+  } else {
+    historyHtml = '<p class="mt12 text14 dim">Il primo riepilogo si chiude a fine ciclo. '
+      + 'Fai il bonifico il giorno di paga per iniziare la serie dei mesi di fila.</p>';
+  }
+  const fineMese = '<section class="mt20"><h2 class="section-title flex flex-wrap items-center gap12">'
+    + s.fineCiclo
+    + (streak > 0 ? '<span class="pill forest px12 py4 text13 extrabold accent num">' + streakLabel + '</span>' : '')
+    + '</h2><div class="card mt8 p20">'
+    + '<p class="num text15">Ciclo <strong>' + fmtDay(per.start) + ' – ' + fmtDay(per.end) + '</strong> '
+    + '<span class="dim">· ' + per.daysLeft + (per.daysLeft === 1 ? ' giorno rimasto' : ' giorni rimasti')
+    + ', ' + s.prossimoStipendio + ' ' + fmtDay(per.next) + '</span></p>'
+    + '<p class="num mt8 text15">'
+    + (entry && entry.bonifico
+      ? 'Questo ciclo hai messo da parte <strong>' + eur(entry.saved) + '</strong> · svaghi '
+        + eur(c.funEff) + ' · spese primarie già coperte'
+      : entry && entry.skipped
+        ? 'Questo mese saltiamo senza azzerare la serie · svaghi ' + eur(c.funEff)
+          + ' · spese primarie già coperte'
+        : 'Bonifico da fare: metti da parte <strong>' + eur(c.savedEff) + '</strong> · svaghi '
+          + eur(c.funEff) + ' · spese primarie già coperte')
+    + (entry && entry.bonus > 0 ? ' · bonus ' + eur(entry.bonus) + ' fuori dal calcolo mensile' : '')
+    + '</p>' + historyHtml + '</div></section>';
 
-  return cycleCard + hero + goalCard + vita + fineCiclo;
+  const reminder = (state.paydayReminder !== false && per.daysLeft === per.daysTotal
+    && !needsSalaryCheck(state, c) && !(entry && (entry.bonifico || entry.skipped)))
+    ? '<section class="card mt12 p20" role="status"><p class="display text18 extrabold">'
+      + s.oggiGiornoDiPaga + '</p><p class="mt4 dim num">' + ss().paydayReminder + ': <strong>'
+      + eur(c.savedEff) + '</strong> · ' + s.bonificoFatto + '</p></section>' : '';
+  return cycleCard + reminder + hero + goalCard + vita + fineMese;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1243,7 +1602,7 @@ function polar(r, a) {
 }
 function pt(p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }
 function sectorPath(a0, a1) {
-  const rOut = 98; const rIn = 83; const gap = 0.045;
+  const rOut = 98; const rIn = 76; const gap = 0.024;
   const span = a1 - a0;
   if (span >= Math.PI * 2 - 0.001) {
     // Anello intero: due archi esterni + due interni.
@@ -1255,7 +1614,7 @@ function sectorPath(a0, a1) {
   const shrink = Math.min(gap / 2, span / 4);
   const s0 = a0 + shrink; const s1 = a1 - shrink;
   const sSpan = s1 - s0;
-  const cr = Math.min(4, sSpan * rIn / 2.2);
+  const cr = Math.min((rOut - rIn) / 2, sSpan * rIn / 2.2); // estremi smussati come il logo
   const doA = Math.min(cr / rOut, sSpan / 3);
   const diA = Math.min(cr / rIn, sSpan / 3);
   const large = sSpan - 2 * doA > Math.PI ? 1 : 0;
@@ -1605,42 +1964,108 @@ function obiettiviHtml() {
 /* ------------------------------------------------------------------ */
 /* Impostazioni                                                        */
 /* ------------------------------------------------------------------ */
+/* Segnalazione supporto: preparata sul dispositivo, senza importi e
+   senza invio automatico. */
+function supportCategoryLabel() {
+  const x = ss();
+  return ui.supportCategory === 'idea' ? x.categoryIdea
+    : ui.supportCategory === 'altro' ? x.categoryOther : x.categoryBug;
+}
+function buildSupportReport() {
+  const x = ss();
+  return [
+    'EasyBudget — ' + x.reportProblem,
+    x.version + ': ' + APP_VERSION,
+    t().lingua + ': ' + state.lang,
+    x.theme + ': ' + themePreference,
+    x.reportCategory + ': ' + supportCategoryLabel(),
+    '',
+    ui.supportText.trim(),
+  ].join('\n');
+}
+function validateSupportReport() {
+  if (ui.supportText.trim().length >= 3) { ui.supportError = ''; return true; }
+  ui.supportMsg = '';
+  ui.supportError = ss().reportError;
+  return false;
+}
+
+/* Impostazioni complete: Pratico / Tecnico e dati / Legale */
 function impostazioniHtml() {
   const s = t();
-  const langNote = {
-    it: 'La lingua dell\'app. I nomi scritti da te restano come li hai scritti.',
-    de: 'Die Sprache der App. Deine eigenen Namen bleiben, wie du sie geschrieben hast.',
-    en: 'The app language. Names you wrote yourself stay as you wrote them.',
-  }[state.lang] || '';
+  const x = ss();
+  const c = calc(state);
+  const per = c.period;
+  const segBtn = (action, attr, val, label, active) =>
+    '<button type="button" class="flex1 pill px12 py12 ' + (active ? 'btn-accent' : 'surface2 dim')
+    + '" data-action="' + action + '" data-' + attr + '="' + val + '" aria-pressed="' + active + '">'
+    + label + '</button>';
 
-  const chiSei = '<section class="card mt12 p20">'
-    + '<h2 class="section-title">' + s.chiSei + '</h2>'
+  const pratico = '<h2 class="section-title mt12">' + x.practical + '</h2>'
+    + '<section class="card mt8 p20"><h3 class="section-title">' + s.chiSei + '</h3>'
     + '<div class="mt16 flex flex-wrap gap8" role="group" aria-label="' + esc(s.chiSei) + '">'
-    + PROFILES.map((p) =>
-      '<button type="button" class="flex1 pill px16 py12 '
-      + (state.profile === p.id ? 'btn-accent' : 'surface2 dim')
-      + '" data-action="profile" data-profile="' + p.id + '" aria-pressed="'
-      + (state.profile === p.id) + '">' + p.label + '</button>').join('')
-    + '</div></section>';
+    + PROFILES.map((p) => segBtn('profile', 'profile', p.id, p.label, state.profile === p.id)).join('')
+    + '</div>'
+    + '<label class="field-label mt20">' + x.lastSalary
+    + '<input type="date" class="input2 mt4 num" data-fid="settings-salary-date" '
+    + 'data-bind="settings-salary-date" max="' + todayISO() + '" value="'
+    + esc(state.salaryDate || isoDate(per.start)) + '"></label>'
+    + '<p class="mt8 text14 dim num">' + x.lastSalaryHelp + ' <strong>'
+    + s.prossimoStipendio + ' ' + fmtDay(per.next) + '</strong>.</p>'
+    + '<div class="grid2 mt16">'
+    + '<button type="button" class="pill surface2 px16 py12" data-action="view" data-view="stipendio">'
+    + x.editExpenses + ' →</button>'
+    + '<button type="button" class="pill surface2 px16 py12" data-action="view" data-view="obiettivi">'
+    + x.editGoal + ' →</button></div></section>'
 
-  const lingua = '<section class="card mt12 p20">'
-    + '<h2 class="section-title">' + s.lingua + '</h2>'
-    + '<p class="mt4 dim">' + esc(langNote) + '</p>'
-    + '<div class="mt16 flex gap8" role="group" aria-label="' + esc(s.lingua) + '">'
-    + [['it', 'Italiano'], ['de', 'Deutsch'], ['en', 'English']].map(([v, label]) =>
-      '<button type="button" class="flex1 pill px16 py12 '
-      + (state.lang === v ? 'btn-accent' : 'surface2 dim')
-      + '" data-action="lang" data-lang="' + v + '" aria-pressed="'
-      + (state.lang === v) + '">' + label + '</button>').join('')
-    + '</div></section>';
+    + '<section class="card mt12 p20"><h3 class="section-title">' + x.appearanceLanguage + '</h3>'
+    + '<p class="field-label mt16">' + s.lingua + '</p>'
+    + '<div class="mt8 flex gap8" role="group" aria-label="' + esc(s.lingua) + '">'
+    + segBtn('lang', 'lang', 'it', 'Italiano', state.lang === 'it')
+    + segBtn('lang', 'lang', 'en', 'English', state.lang === 'en')
+    + '</div>'
+    + '<p class="field-label mt20">' + x.theme + '</p>'
+    + '<div class="mt8 flex gap8" role="group" aria-label="' + esc(x.theme) + '">'
+    + segBtn('theme-pref', 'theme', 'light', x.light, themePreference === 'light')
+    + segBtn('theme-pref', 'theme', 'dark', x.dark, themePreference === 'dark')
+    + segBtn('theme-pref', 'theme', 'system', x.system, themePreference === 'system')
+    + '</div>'
+    + '<p class="field-label mt20">' + x.numberFormat + '</p>'
+    + '<div class="mt8 grid3 gap8" role="group" aria-label="' + esc(x.numberFormat) + '">'
+    + [['auto', x.auto, locale()], ['it', 'Italiano', 'it-IT'], ['en', 'English', 'en-US']]
+      .map(([k, label, loc]) => {
+        const preview = new Intl.NumberFormat(loc, {
+          style: 'currency', currency: 'EUR', maximumFractionDigits: 0,
+        }).format(1234);
+        return '<button type="button" class="pill px12 py12 '
+          + (state.numberFormat === k ? 'btn-accent' : 'surface2 dim')
+          + '" data-action="number-format" data-format="' + k + '" aria-pressed="'
+          + (state.numberFormat === k) + '"><span class="block">' + label + '</span>'
+          + '<span class="block text12 num">' + preview + '</span></button>';
+      }).join('')
+    + '</div></section>'
+
+    + '<section class="card mt12 p20"><h3 class="section-title">' + x.reminders + '</h3>'
+    + '<button type="button" role="switch" aria-checked="' + (state.paydayReminder !== false)
+    + '" aria-label="' + esc(x.paydayReminder) + '" data-action="payday-reminder" '
+    + 'class="mt16 wfull flex items-center justify-between gap12 radius24 surface2 px16 py12 text-left bold">'
+    + '<span>' + x.paydayReminder + '</span>'
+    + '<span class="switch' + (state.paydayReminder !== false ? ' on' : '') + '" aria-hidden="true">'
+    + '<span class="switch-dot"></span></span></button>'
+    + '<p class="mt8 text14 dim">' + x.paydayReminderHelp + ' '
+    + (typeof Notification === 'undefined' ? x.notificationUnavailable
+      : Notification.permission === 'granted' ? x.notificationGranted
+      : Notification.permission === 'denied' ? x.notificationDenied
+      : x.notificationDefault)
+    + '</p></section>';
 
   let datiActions = '<div class="mt12 flex-col gap8">'
     + '<button type="button" class="wfull pill surface2 px16 py12" data-action="export">'
     + s.esportaDati + '</button>'
     + '<label class="wfull pill surface2 px16 py12 text-center block" style="cursor:pointer">'
-    + s.importaDati
+    + x.importBackup
     + '<input type="file" class="file-input" data-fid="import-file" data-import-file="1" '
-    + 'accept="application/json,.json" aria-label="' + esc(s.importaDati) + '"></label>'
+    + 'accept="application/json,.json" aria-label="' + esc(x.importBackup) + '"></label>'
     + '<button type="button" class="wfull pill surface2 px16 py12" data-action="redo">'
     + s.rifaiPrimo + '</button>'
     + '<button type="button" class="wfull pill px16 py12 dim" data-action="wipe">'
@@ -1665,17 +2090,59 @@ function impostazioniHtml() {
       + '<button type="button" class="flex1 pill surface2 dim py14" data-action="settings-cancel">Annulla</button>'
       + '</div></div>';
   }
-  const dati = '<section class="card mt12 p20">'
-    + '<h2 class="section-title">' + s.primoAccessoDati + '</h2>'
-    + '<p class="mt4 dim">Gratuito, senza login: i tuoi numeri restano '
-    + '<strong style="color:var(--text)">solo su questo dispositivo</strong>, '
-    + 'niente registrazione e niente tracciamento. Con il backup JSON li sposti o li recuperi</p>'
-    + datiActions + '</section>';
 
-  return chiSei + lingua + dati;
+  const tecnico = '<h2 class="section-title mt20">' + x.technical + '</h2>'
+    + '<section class="card mt8 p20"><h3 class="section-title">' + s.primoAccessoDati + '</h3>'
+    + '<p class="mt4 dim">EasyBudget è <strong>gratuito e senza login</strong>: '
+    + 'niente registrazione prima del valore, i tuoi numeri restano sul tuo telefono. '
+    + 'Esporta un backup per non perderli cambiando dispositivo.</p>'
+    + '<p class="mt8 text14 semibold dim">' + x.accountNone + '</p>'
+    + datiActions + '</section>'
+
+    + '<section class="card mt12 p20">'
+    + '<div class="flex flex-wrap items-baseline justify-between gap8">'
+    + '<h3 class="section-title">' + x.supportVersion + '</h3>'
+    + '<p class="text14 semibold dim num">' + x.version + ' <strong>' + APP_VERSION + '</strong></p></div>'
+    + '<h4 class="mt16 text18 extrabold">' + x.reportProblem + '</h4>'
+    + '<p class="mt4 text14 dim">' + x.reportHelp + '</p>'
+    + '<form data-form="support-report" class="mt12 space12" novalidate>'
+    + '<label class="field-label">' + x.reportCategory
+    + '<select class="input2 mt4 wfull" data-fid="support-category" data-bind="support-category">'
+    + [['problema', x.categoryBug], ['idea', x.categoryIdea], ['altro', x.categoryOther]]
+      .map(([v, label]) => '<option value="' + v + '"'
+        + (ui.supportCategory === v ? ' selected' : '') + '>' + label + '</option>').join('')
+    + '</select></label>'
+    + '<label class="field-label">' + x.reportDescription
+    + '<textarea class="input2 mt4 wfull support-text" data-fid="support-text" data-bind="support-text" '
+    + 'maxlength="2000" placeholder="' + esc(x.reportPlaceholder) + '">'
+    + esc(ui.supportText) + '</textarea></label>'
+    + (ui.supportError ? '<p class="error" role="alert">' + esc(ui.supportError) + '</p>' : '')
+    + (ui.supportMsg ? '<p class="text14 semibold dim" role="status">' + esc(ui.supportMsg) + '</p>' : '')
+    + '<div class="grid2">'
+    + '<button type="submit" class="pill btn-accent px16 py12">' + x.downloadReport + '</button>'
+    + '<button type="button" class="pill surface2 px16 py12" data-action="support-copy">'
+    + x.copyReport + '</button></div></form></section>';
+
+  const legalItems = [
+    [x.privacy, x.privacyBody], [x.terms, x.termsBody], [x.cookies, x.cookiesBody],
+    [x.dataDeletion, x.dataBody], [x.financialDisclaimer, x.disclaimerBody],
+    [x.ownerContact, x.ownerBody],
+  ];
+  const legale = '<h2 class="section-title mt20">' + x.legal + '</h2>'
+    + '<section class="card mt8 p20"><p class="dim">' + x.legalIntro + '</p>'
+    + '<div class="legal-list">'
+    + legalItems.map(([title, body]) =>
+        '<details class="legal-item"><summary><span>' + title + '</span>'
+        + '<span class="legal-plus" aria-hidden="true">+</span></summary>'
+        + '<div class="legal-body">'
+        + body.split('\n\n').map((p) => '<p>' + esc(p) + '</p>').join('')
+        + '</div></details>').join('')
+    + '</div><p class="mt12 text12 dim">' + x.legalUpdated + '</p></section>';
+
+  return pratico + tecnico + legale;
 }
 
-/* ------------------------------------------------------------------ */
+/* -+ */
 /* Slider (aggiornamento DOM durante il trascinamento, render a fine)  */
 /* ------------------------------------------------------------------ */
 function updateObSliderDom() {
@@ -2009,6 +2476,8 @@ function obFinish() {
   state.salaryConfirmedPeriod = periodOf(state).key;
   ui.ob = null;
   ui.view = 'dashboard';
+  ui.welcomeMonthly = false;
+  ui.welcome = 'open';
   ui.rawFocus = null;
   save();
   render();
@@ -2036,6 +2505,7 @@ function importBackupText(text) {
   ui.openGoalId = null; ui.confirmRemoveGoalId = null;
   ui.settingsConfirm = null; ui.donutSel = null; ui.rawFocus = null;
   ui.settingsError = '';
+  ui.salaryDismissed = null; ui.welcome = 'hidden';
   ui.settingsMsg = 'Backup importato: i tuoi dati sono di nuovo qui.';
   saveNow();
   render();
@@ -2070,6 +2540,59 @@ document.addEventListener('click', (e) => {
 
   switch (action) {
     case 'theme': toggleTheme(); break;
+    case 'splash-skip':
+      if (ui.splash === 'visible') {
+        ui.splash = 'leaving';
+        render();
+        setTimeout(() => { ui.splash = 'hidden'; render(); }, reducedMotion() ? 120 : 400);
+      }
+      break;
+    case 'welcome-close':
+      // Il clic sulla carta non chiude: chiude il pulsante o lo sfondo.
+      if (e.target.closest && e.target.closest('[data-welcome-popup]')
+        && !e.target.closest('button')) break;
+      closeWelcome();
+      break;
+    case 'salary-dismiss': {
+      ui.salaryDismissed = calc(state).period.key;
+      render();
+      break;
+    }
+    case 'history-toggle':
+      ui.showAllHistory = !ui.showAllHistory;
+      render();
+      break;
+    case 'theme-pref': setThemePreference(btn.dataset.theme); break;
+    case 'number-format':
+      if (['auto', 'it', 'en'].includes(btn.dataset.format)) {
+        state.numberFormat = btn.dataset.format;
+        save(); render();
+      }
+      break;
+    case 'payday-reminder': {
+      const next = state.paydayReminder === false;
+      state.paydayReminder = next;
+      save(); render();
+      if (next && typeof Notification !== 'undefined'
+        && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => render(), () => render());
+      }
+      break;
+    }
+    case 'support-copy': {
+      if (!validateSupportReport()) { render(); break; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildSupportReport()).then(() => {
+          ui.supportMsg = ss().reportCopied; ui.supportError = ''; render();
+        }, () => {
+          ui.supportError = ss().reportHelp; render();
+        });
+      } else {
+        ui.supportError = ss().reportHelp;
+        render();
+      }
+      break;
+    }
     case 'view':
       ui.view = btn.dataset.view;
       ui.settingsConfirm = null;
@@ -2179,7 +2702,7 @@ document.addEventListener('click', (e) => {
       save(); render();
       break;
     case 'lang':
-      if (!['it', 'de', 'en'].includes(btn.dataset.lang)) break;
+      if (!['it', 'en'].includes(btn.dataset.lang)) break;
       state.lang = btn.dataset.lang;
       save(); render();
       break;
@@ -2219,6 +2742,10 @@ document.addEventListener('click', (e) => {
       ui.addFixed = { name: '', amount: '' }; ui.addFixedError = '';
       ui.settingsConfirm = null;
       ui.donutSel = null;
+      ui.salaryDismissed = null; ui.welcome = 'hidden'; ui.showAllHistory = false;
+      ui.supportText = ''; ui.supportMsg = ''; ui.supportError = '';
+      setThemePreference('system');
+      try { localStorage.removeItem('easybudget-payday-notified'); } catch (e) { /* assente */ }
       saveNow();
       render();
       break;
@@ -2277,10 +2804,11 @@ document.addEventListener('submit', (e) => {
   if (kind === 'ob-next') { obNext(); return; }
 
   if (kind === 'cycle-salary') {
-    const amount = ui.cycleAmount === null ? state.salary : parseAmount(ui.cycleAmount);
+    const amount = (ui.cycleAmount === null || !String(ui.cycleAmount).trim())
+      ? state.salary : parseAmount(ui.cycleAmount);
     const bonus = parseAmount(ui.cycleBonus);
     if (!(amount > 0) || amount > 1000000) {
-      ui.cycleError = 'Scrivi quanto è arrivato stavolta, es. 2.000.';
+      ui.cycleError = state.lang === 'en' ? 'Write how much arrived, e.g. 2,000.' : 'Scrivi quanto è arrivato, es. 2.000.';
       render(); return;
     }
     if (bonus > 1000000) {
@@ -2288,6 +2816,23 @@ document.addEventListener('submit', (e) => {
       render(); return;
     }
     confirmCycleSalary(amount, bonus, ui.cycleBonusGoal);
+    return;
+  }
+
+  if (kind === 'support-report') {
+    if (!validateSupportReport()) { render(); return; }
+    const blob = new Blob([buildSupportReport()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'easybudget-segnalazione.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    ui.supportMsg = ss().reportReady;
+    ui.supportError = '';
+    render();
     return;
   }
 
@@ -2414,7 +2959,7 @@ const AMOUNT_BINDS = [
 const NO_RENDER_BINDS = [
   'ob-add-name', 'ob-add-amount', 'less-amount', 'imprevisto-amount',
   'cycle-amount', 'cycle-bonus', 'cycle-bonus-goal',
-  'add-fixed-name', 'add-fixed-amount',
+  'add-fixed-name', 'add-fixed-amount', 'support-text', 'support-category',
 ];
 
 function handleBind(el) {
@@ -2451,11 +2996,14 @@ function handleBind(el) {
     case 'less-amount': ui.lessAmount = value; break;
     case 'imprevisto-amount': ui.imprevistoAmount = value; break;
     /* stipendio */
-    case 'salary':
+    case 'salary': {
+      const cBefore = calc(state);
+      if (needsSalaryCheck(state, cBefore)) state.cycles = archivedCycles(state, cBefore);
       state.salary = clamp(parseAmount(value), 0, 1000000);
-      state.salaryConfirmedPeriod = periodOf(state).key;
+      state.salaryConfirmedPeriod = cBefore.period.key;
       save();
       break;
+    }
     case 'salary-date':
       if (validISODate(value) && value <= todayISO()) {
         state.salaryDate = value;
@@ -2510,6 +3058,17 @@ function handleBind(el) {
       }
       break;
     }
+    case 'support-category': ui.supportCategory = value; break;
+    case 'support-text':
+      ui.supportText = value; ui.supportError = ''; ui.supportMsg = '';
+      break;
+    case 'settings-salary-date':
+      if (validISODate(value) && value <= todayISO()) {
+        state.salaryDate = value;
+        state.payday = parseISODate(value).getDate();
+        save();
+      }
+      break;
     case 'new-goal-name': ui.newGoal.name = value; ui.newGoalError = ''; break;
     case 'new-goal-target': ui.newGoal.target = value; ui.newGoalError = ''; break;
     case 'new-goal-date': ui.newGoal.date = value ? value.slice(0, 7) : ''; break;
@@ -2532,8 +3091,23 @@ document.addEventListener('change', (e) => {
     return;
   }
   if (!el.dataset || !el.dataset.bind) return;
-  if (el.type !== 'date' && el.type !== 'checkbox') return;
+  if (el.type !== 'date' && el.type !== 'checkbox' && el.tagName !== 'SELECT') return;
   handleBind(el);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (ui.splash === 'visible' && ['Escape', 'Enter', ' '].includes(e.key)) {
+    e.preventDefault();
+    ui.splash = 'leaving';
+    render();
+    setTimeout(() => { ui.splash = 'hidden'; render(); }, reducedMotion() ? 120 : 400);
+    return;
+  }
+  if (e.key === 'Escape' && ui.welcome === 'open') { closeWelcome(); return; }
+  if (e.key === 'Escape' && showSalaryPopup()) {
+    ui.salaryDismissed = calc(state).period.key;
+    render();
+  }
 });
 
 /* ------------------------------------------------------------------ */
@@ -2541,3 +3115,28 @@ document.addEventListener('change', (e) => {
 /* ------------------------------------------------------------------ */
 if (state.flowVersion < 4) initOb();
 render();
+// Apertura: logo per circa 4,6 s, poi dissolvenza 400 ms (5 s in tutto),
+// saltabile con tocco o tastiera; movimento ridotto: brevissima.
+setTimeout(() => {
+  if (ui.splash !== 'visible') return;
+  ui.splash = 'leaving';
+  render();
+  setTimeout(() => { ui.splash = 'hidden'; render(); }, reducedMotion() ? 120 : 400);
+}, reducedMotion() ? 120 : 4600);
+// Promemoria giorno di paga: solo aprendo l'app quel giorno, una volta
+// per ciclo e solo con notifiche concesse.
+try {
+  const cBoot = calc(state);
+  const entryBoot = currentEntry(state, cBoot.period);
+  if (state.flowVersion >= 4 && state.paydayReminder !== false
+    && cBoot.period.daysLeft === cBoot.period.daysTotal
+    && !(entryBoot && (entryBoot.bonifico || entryBoot.skipped))
+    && typeof Notification !== 'undefined' && Notification.permission === 'granted'
+    && localStorage.getItem('easybudget-payday-notified') !== cBoot.period.key) {
+    new Notification('EasyBudget', {
+      body: ss().paydayReminder + ': ' + t().bonificoFatto,
+      tag: 'easybudget-payday-' + cBoot.period.key,
+    });
+    localStorage.setItem('easybudget-payday-notified', cBoot.period.key);
+  }
+} catch (e) { /* resta il promemoria in Dashboard */ }

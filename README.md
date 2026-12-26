@@ -22,13 +22,17 @@ spese primarie 1.023 € già coperte. Nessun totale che mescola primarie e svag
 Da VS Code fai **Pull** (Source Control → Pull) per ricevere l'ultima versione,
 poi ricarica la pagina (Live Server si ricarica da solo).
 In fondo a ogni schermata trovi il marker discreto
-«EasyBudget · versione VS Code 24 dicembre» per verificare che la copia sia aggiornata.
+«EasyBudget · versione VS Code 26 dicembre» per verificare che la copia sia aggiornata.
 
 ## Come funziona il ciclo
 
-- **Ogni ciclo** la Dashboard chiede **«Quanto è arrivato stavolta?»** e il piano
-  ricalcola sullo stipendio vero di quel mese (turni, straordinari, trasferte).
-  Se è uguale al solito, un tocco su «È uguale» e via.
+- **Ogni ciclo**, il giorno di paga del mese dopo, un popup chiede
+  **«Quanto hai ricevuto questo mese?»**: il nuovo stipendio sovrascrive il
+  vecchio, il piano ricalcola sul mese vero e il mese scorso viene salvato
+  nello **storico dei mesi** (Dashboard → Fine mese), con stipendio, spese
+  primarie, messo da parte, svaghi, bonus ed esito. Se rimandi il popup, la
+  conferma resta in Dashboard. Dopo la conferma appare **«Perfetto 🎉»**,
+  come a fine primo accesso.
 - **Bonus e tredicesima** restano **fuori dal calcolo mensile**: non cambiano
   percentuali né numeri del mese. Puoi destinarli all'obiettivo principale.
 - **Imprevisto** (**Nella vita succede**): si riduce prima il metti da parte,
@@ -36,7 +40,8 @@ In fondo a ogni schermata trovi il marker discreto
   586 €, svaghi invariati a 391 €, obiettivo che slitta di circa uno stipendio.
   Piano adattato, nessuna bocciatura.
 - **Serie gentile**: i mesi di fila restano anche se un mese metti meno o salti.
-- **Fine ciclo** in una riga: data, prossimo stipendio, serie e stato del bonifico.
+- **Fine mese**: riepilogo del ciclo, serie e storico dei mesi con totale
+  messo da parte.
 
 ## Sezioni
 
@@ -52,9 +57,15 @@ In fondo a ogni schermata trovi il marker discreto
   destinazione) e Beni primari (spese fisse modificabili).
 - **Obiettivi** — totale, righe sottili ordinate per scadenza, dettagli
   modificabili, obiettivo principale che riceve il bonifico, nuovo obiettivo con preset.
-- **Impostazioni** — Chi sei (Single/Coppia/Famiglia), Lingua Italiano/Deutsch/English,
-  **esporta un backup JSON**, **importa un backup**, rifai il primo accesso,
-  **cancella tutto**. Il tema chiaro/scuro si cambia dal pulsante in alto a destra.
+- **Impostazioni** — **Pratico** (profilo, ultimo stipendio, scorciatoie,
+  lingua Italiano/English, tema Chiaro/Scuro/Sistema, formato numeri,
+  promemoria solo il giorno di paga), **Tecnico e dati** (backup
+  export/import JSON, rifai il primo accesso, cancella tutto, segnalazione
+  problema preparata sul dispositivo, versione 0.9.0 prototipo) e **Legale**
+  (privacy, termini, cookie/memoria locale, dati/export/cancellazione,
+  avviso finanziario, titolare/contatti da definire prima di una
+  pubblicazione pubblica o a pagamento). Solo **euro**: niente scelta di
+  valuta, niente tedesco.
 
 ## Dati
 
@@ -66,8 +77,11 @@ esporta il backup JSON dalle Impostazioni e reimportalo quando serve.
 ## File
 
 - `index.html` — pagina, font Manrope/Sora, tema applicato prima del primo paint.
-- `style.css` — colori chiaro/scuro, spazi minimal compatti e simmetrici,
-  donut 184 px (196 px desktop), animazioni solo al cambio vista/step.
+- `style.css` — colori chiaro/scuro/sistema, spazi minimal compatti e
+  simmetrici, logo a tre archi simmetrici con estremi smussati ed € al
+  centro, apertura di 5 secondi saltabile, donut con gli stessi estremi
+  smussati, campi puliti senza rettangoli verdi, telefono senza
+  trascinamento laterale e senza tastiera/calendario automatici.
 - `app.js` — la versione eseguibile (vanilla JS), quella caricata da `index.html`.
 - `app.ts` — la sorgente TypeScript equivalente e tipizzata della stessa logica
   (stato `BudgetState`, calcoli, onboarding, sezioni, obiettivi, lingua, tema).

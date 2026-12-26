@@ -1,4 +1,4 @@
-/* EasyBudget — il budget facile. Replica statica della madre dopo v52 (24 dicembre): fade singola cambio
+/* EasyBudget — il budget facile. Replica statica della madre 26 dicembre: fade singola cambio
    scheda/step, ruggini telefono corrette, spazi minimal, tre numeri veri. */
 *{box-sizing:border-box}
 :root{
@@ -24,7 +24,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 input{border:0;outline:none}
 input::placeholder{color:var(--dim);opacity:.65}
-input:focus{box-shadow:inset 0 0 0 2px var(--accent)}
+/* focus campi: filo discreto, vedi regole 26 dicembre in fondo */
 h1,h2,h3,p,dl,dd,ul{margin:0}
 ul{padding:0;list-style:none}
 strong{font-weight:800}
@@ -262,7 +262,7 @@ input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset
 /* overflow mobile + focus visibile (debug) */
 input{min-width:0}
 .field-label{min-width:0}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* focus visibile discreto in fondo */
 .amount-hero input:focus-visible{outline:none}
 @media(max-width:480px){
   .app{padding-left:14px;padding-right:14px}
@@ -282,3 +282,115 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 #app[data-animate="0"] .fade-in,
 #app[data-animate="0"] .view-title,
 #app[data-animate="0"] .completed-overlay{animation:none!important}
+
+/* --- Madre 26 dicembre: logo, apertura, popup, storico, impostazioni --- */
+:root{--danger:#b42318}
+:root[data-theme="dark"]{--danger:#ff9d8a}
+html,body,.app{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+@media(pointer:coarse){
+  body{touch-action:pan-y pinch-zoom}
+  input,select,textarea{font-size:16px}
+  .amount-hero input{font-size:clamp(36px,11vw,48px)}
+  .ob-title{font-size:clamp(32px,10vw,42px)}
+}
+button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input:not([type="range"]):not([type="checkbox"]):not([type="file"]),select,textarea{
+  border:0;box-sizing:border-box;min-width:0;max-width:100%;text-overflow:ellipsis}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--dim) 78%,transparent);
+  font-size:.92em;font-weight:600;opacity:1}
+input:focus,select:focus,textarea:focus{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+.amount-hero{transition:box-shadow .2s ease}
+.amount-hero:focus-within{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.amount-hero input:focus,.amount-hero input:focus-visible{outline:none;box-shadow:none}
+label:has(>input:focus-visible),label:has(>select:focus-visible),label:has(>textarea:focus-visible){outline:none}
+button:focus-visible,summary:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.error{color:var(--danger)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.text12{font-size:12px}.text15{font-size:15px}
+.logo-wrap{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.logo-mark{width:32px;height:32px;flex-shrink:0}
+.logo-mark-sm{width:28px;height:28px;flex-shrink:0}
+.launch-splash{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);color:var(--text);padding:24px;transition:opacity .4s ease}
+.launch-splash.is-leaving{opacity:0;pointer-events:none}
+.launch-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+.launch-logo{width:96px;height:96px}
+@media(min-width:640px){.launch-logo{width:112px;height:112px}}
+.launch-word{margin-top:20px;font-size:clamp(36px,12vw,48px);font-weight:800;line-height:1;
+  animation:launch-copy-in .7s cubic-bezier(.22,.61,.36,1) 2.7s both}
+.launch-tagline{margin-top:12px;font-size:16px;font-weight:600;color:var(--dim);
+  animation:launch-copy-in .7s cubic-bezier(.22,.61,.36,1) 3s both}
+@keyframes launch-copy-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes logo-seg-draw{0%{stroke-dasharray:0 360;opacity:0}2%{opacity:1}}
+.logo-seg{animation:logo-seg-draw .9s cubic-bezier(.22,.61,.36,1) both}
+.logo-seg-1{animation-delay:.3s}
+.logo-seg-2{animation-delay:1.05s;animation-duration:.8s}
+.logo-seg-3{animation-delay:1.7s;animation-duration:.8s}
+.logo-euro{transform-box:fill-box;transform-origin:center;
+  animation:logo-euro-in .5s cubic-bezier(.22,.61,.36,1) 2.4s both}
+@keyframes logo-euro-in{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:none}}
+.popup-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgb(10 25 18/.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  animation:popup-backdrop-in .3s ease both}
+.popup-backdrop.is-closing{animation:popup-backdrop-out .2s ease both}
+.popup-bottom{align-items:flex-end;padding:16px}
+@media(min-width:640px){.popup-bottom{align-items:center;padding:20px}}
+.popup-card{animation:popup-card-in .38s cubic-bezier(.22,.61,.36,1) both}
+.popup-card.is-closing{animation:popup-card-out .2s ease both}
+@keyframes popup-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes popup-backdrop-out{from{opacity:1}to{opacity:0}}
+@keyframes popup-card-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes popup-card-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(8px) scale(.97)}}
+.welcome-card{width:100%;max-width:384px;border-radius:28px;background:var(--surface);
+  padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgb(0 0 0/.35)}
+.welcome-check{margin:0 auto;width:64px;height:64px;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;background:var(--forest);color:var(--accent);font-size:30px;font-weight:800}
+.welcome-title{margin-top:16px;font-size:36px;font-weight:800;line-height:1}
+.welcome-text{margin-top:8px;font-size:16px;font-weight:600;color:var(--dim)}
+.welcome-sub{display:block;margin-top:4px;font-size:14px;font-weight:500}
+.salary-card{width:100%;max-width:448px;max-height:92dvh;overflow-y:auto;border-radius:28px;
+  background:var(--surface);padding:24px 20px;box-shadow:0 24px 60px rgb(0 0 0/.35)}
+@media(min-width:640px){.salary-card{padding:24px}}
+.salary-title{font-size:30px;font-weight:800;line-height:1.15}
+.popup-x{width:44px;height:44px;flex-shrink:0;border-radius:999px;background:var(--surface2);
+  font-weight:700;color:var(--dim)}
+.history-list{margin-top:8px}
+.history-item{border-top:1px solid var(--border)}
+.history-item:first-child{border-top:0}
+.history-item summary{display:flex;min-height:44px;cursor:pointer;list-style:none;align-items:center;
+  justify-content:space-between;gap:12px;padding:10px 0}
+.history-item summary::-webkit-details-marker{display:none}
+.history-chevron{display:inline-block;font-weight:700;transition:transform .25s ease}
+.history-item[open ] .history-chevron{transform:rotate(180deg)}
+.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;
+  padding-bottom:14px;font-size:14px}
+@media(min-width:640px){.history-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.history-grid dt{font-weight:600;color:var(--dim)}
+.history-grid dd{font-size:18px;font-weight:800}
+.switch{position:relative;width:56px;height:32px;flex-shrink:0;border-radius:999px;
+  background:var(--border);transition:background-color .25s ease}
+.switch.on{background:var(--accent)}
+.switch-dot{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:999px;
+  background:var(--surface);box-shadow:0 1px 4px rgb(0 0 0/.25);transition:left .25s ease}
+.switch.on .switch-dot{left:28px}
+.support-text{min-height:112px;resize:vertical;font-size:16px;font-weight:600}
+.legal-list{margin-top:8px}
+.legal-item{border-top:1px solid var(--border)}
+.legal-item:first-child{border-top:0}
+.legal-item summary{display:flex;min-height:44px;cursor:pointer;list-style:none;align-items:center;
+  justify-content:space-between;gap:12px;padding:14px 0;font-weight:700}
+.legal-item summary::-webkit-details-marker{display:none}
+.legal-plus{font-size:20px;line-height:1;color:var(--dim);transition:transform .25s ease}
+.legal-item[open ] .legal-plus{transform:rotate(45deg)}
+.legal-body{padding-bottom:16px;font-size:14px;line-height:1.6;color:var(--dim)}
+.legal-body p+p{margin-top:12px}
+.completed-overlay{animation:completed-overlay 2.4s ease both}
+@keyframes completed-overlay{0%{opacity:0}12%{opacity:1}72%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  .launch-splash{transition-duration:.12s}
+  .logo-seg,.logo-euro,.launch-word,.launch-tagline{animation:none!important}
+  .popup-card,.popup-backdrop{animation-duration:.2s}
+  .completed-overlay{animation-duration:.9s}
+}
